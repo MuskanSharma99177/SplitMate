@@ -8,7 +8,10 @@ import { createApp } from "./app.js";
 // Run with an isolated, disposable database even when persistent settings exist.
 const mongo = await MongoMemoryReplSet.create({
   binary: { version: "7.0.24" },
-  replSet: { count: 1, args: ["--nounixsocket"] },
+  replSet: {
+    count: 1,
+    args: process.platform === "win32" ? [] : ["--nounixsocket"],
+  },
 });
 process.env.MONGODB_URI = mongo.getUri("demo");
 process.env.JWT_SECRET = randomBytes(32).toString("hex");

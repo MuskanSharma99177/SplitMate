@@ -166,7 +166,7 @@ export function createApp() {
         const group = await Group.findOneAndUpdate(
           { _id: groupId, members: req.uid },
           { $inc: { revision: 1 } },
-          { new: true, session },
+          { returnDocument: "after", session },
         );
         if (!group) fail(403, "Access denied");
         const entry = { ...data, groupId, createdBy: req.uid };
